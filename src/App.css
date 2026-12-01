@@ -1,0 +1,388 @@
+:root {
+  --fondo: #1b1a2b;
+  --fondo-2: #25233a;
+  --papel: #faf6ec;
+  --papel-2: #f3ecdc;
+  --borde-papel: #e4d9c2;
+  --tinta: #17172a;
+  --tenue: #6f6a7d;
+
+  --rojo: #f0404b;
+  --rojo-o: #c92f39;
+  --amarillo: #fbc02d;
+  --amarillo-o: #d9a10f;
+  --turquesa: #2bb8aa;
+  --turquesa-o: #1f9488;
+
+  --display: 'Lilita One', system-ui, sans-serif;
+  --texto: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  background: radial-gradient(ellipse at 50% 0%, var(--fondo-2), var(--fondo) 70%) fixed;
+  background-color: var(--fondo);
+  color: #fff;
+  font-family: var(--texto);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.app {
+  min-height: 100dvh;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- Carta ---------- */
+.carta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 28px 22px;
+  border-radius: 32px;
+  color: var(--tinta);
+  /* Papel con puntitos */
+  background:
+    radial-gradient(circle, rgba(0, 0, 0, 0.045) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    linear-gradient(180deg, var(--papel), var(--papel-2));
+  /* Canto del mazo debajo */
+  box-shadow:
+    0 3px 0 #ece3cf,
+    0 4px 0 var(--borde-papel),
+    0 7px 0 #ece3cf,
+    0 8px 0 var(--borde-papel),
+    0 24px 40px rgba(0, 0, 0, 0.45);
+  animation: reparte 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+@keyframes reparte {
+  from { transform: translateY(-30px) rotate(-6deg) scale(0.94); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+/* Formas decorativas en los bordes */
+.deco {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.deco-1 { /* amarillo arriba a la izquierda */
+  top: -40px; left: -40px;
+  width: 95px; height: 95px;
+  border-radius: 0 0 40px 0;
+  background: var(--amarillo);
+}
+.deco-2 { /* turquesa arriba a la derecha */
+  top: -26px; right: 22px;
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  transform: rotate(14deg);
+  background: var(--turquesa);
+}
+.deco-3 { /* rojo en el lateral derecho */
+  top: 60px; right: -22px;
+  width: 54px; height: 70px;
+  border-radius: 16px;
+  background: var(--rojo);
+  opacity: 0.85;
+}
+.deco-4 { /* turquesa abajo a la derecha */
+  bottom: -30px; right: -30px;
+  width: 85px; height: 85px;
+  border-radius: 18px 0 0 0;
+  background: var(--turquesa);
+  opacity: 0.9;
+}
+.deco-5 { /* rojo abajo a la izquierda */
+  bottom: -22px; left: 50px;
+  width: 50px; height: 40px;
+  border-radius: 14px;
+  background: var(--rojo);
+  opacity: 0.85;
+}
+
+/* ---------- Cabecera ---------- */
+.cabecera {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.marca {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--tinta);
+  color: #fff;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.punto {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.punto.amarillo { background: var(--amarillo); }
+.punto.turquesa { background: var(--turquesa); }
+
+/* Ficha de la consonante */
+.ficha {
+  width: 86px;
+  height: 86px;
+  padding: 0;
+  border: 3px solid var(--tinta);
+  border-radius: 18px;
+  background: var(--rojo);
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transform: rotate(3deg);
+  box-shadow: 0 7px 0 var(--tinta);
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+
+.ficha:active {
+  transform: rotate(3deg) translateY(5px);
+  box-shadow: 0 2px 0 var(--tinta);
+}
+
+.ficha-letra {
+  font-family: var(--display);
+  font-size: 3.4rem;
+  line-height: 1;
+  padding-top: 4px;
+  animation: gira 0.35s ease-out;
+}
+
+@keyframes gira {
+  from { transform: rotateY(90deg) scale(0.6); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+.ayuda {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--tenue);
+}
+
+/* ---------- Palabras ---------- */
+.palabras {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.fila {
+  --color: var(--rojo);
+  --oscuro: var(--rojo-o);
+  --letra: #fff;
+  position: relative;
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--color);
+  color: var(--letra);
+  cursor: pointer;
+  box-shadow: 0 5px 0 var(--oscuro);
+  transition: transform 0.1s, box-shadow 0.1s, opacity 0.2s, filter 0.2s;
+}
+
+.fila-1 { --color: var(--rojo); --oscuro: var(--rojo-o); --letra: #fff; }
+.fila-2 { --color: var(--amarillo); --oscuro: var(--amarillo-o); --letra: var(--tinta); }
+.fila-3 { --color: var(--turquesa); --oscuro: var(--turquesa-o); --letra: #fff; }
+
+.fila.actual:active,
+.fila.hecha:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--oscuro);
+}
+
+.num {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--tinta);
+  display: grid;
+  place-items: center;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  padding-top: 2px;
+}
+
+.texto {
+  flex: 1;
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 6vw, 1.6rem);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  padding-top: 3px;
+  overflow-wrap: anywhere;
+}
+
+.check {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.12);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+
+/* La que toca ahora: su círculo se marca en blanco */
+.fila.actual .check {
+  background: transparent;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.85);
+}
+.fila-2.actual .check { box-shadow: inset 0 0 0 3px rgba(23, 23, 42, 0.55); }
+
+/* Acertada */
+.fila.hecha {
+  opacity: 0.55;
+  filter: saturate(0.6);
+}
+.fila.hecha .texto {
+  text-decoration: line-through;
+  text-decoration-thickness: 3px;
+}
+.fila.hecha .check {
+  background: #fff;
+  color: var(--oscuro);
+}
+
+/* Tocada fuera de orden */
+.fila.sacude { animation: sacude 0.35s; }
+
+@keyframes sacude {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(3px); }
+}
+
+/* ---------- Pie ---------- */
+.pie { margin-top: 26px; }
+
+.pie-textos {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--tenue);
+  margin-bottom: 8px;
+}
+
+.pie-textos .completa { color: var(--turquesa-o); font-weight: 800; }
+
+.barra {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.barra-relleno {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--rojo), var(--amarillo), var(--turquesa));
+  transition: width 0.3s ease;
+}
+
+/* ---------- Botón nueva carta ---------- */
+.nueva {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-family: var(--texto);
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.nueva svg { color: var(--amarillo); }
+.nueva:active { background: rgba(255, 255, 255, 0.15); }
+
+.ayuda-final {
+  margin: -4px 0 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ---------- Diálogo ---------- */
+.dialogo {
+  border: none;
+  border-radius: 24px;
+  padding: 24px 20px 20px;
+  width: min(90vw, 360px);
+  background: var(--papel);
+  color: var(--tinta);
+  text-align: center;
+  font-family: var(--texto);
+}
+
+.dialogo::backdrop { background: rgba(10, 10, 20, 0.7); }
+
+.dialogo p { margin: 0 0 18px; font-size: 1.1rem; font-weight: 800; }
+.dialogo small { color: var(--tenue); font-size: 0.9rem; font-weight: 600; }
+
+.acciones { display: flex; gap: 10px; }
+
+.acciones button {
+  flex: 1;
+  padding: 13px;
+  border-radius: 999px;
+  font-family: var(--texto);
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-sec { background: var(--borde-papel); color: var(--tinta); }
+.btn-pri { background: var(--rojo); color: #fff; box-shadow: 0 4px 0 var(--rojo-o); }
