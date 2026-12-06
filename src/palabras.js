@@ -7,6 +7,7 @@ export const PALABRAS = [
   'tortuga', 'serpiente', 'cocodrilo', 'rana', 'pez', 'tiburón', 'ballena', 'delfín', 'pulpo', 'cangrejo',
   'águila', 'búho', 'loro', 'paloma', 'pingüino', 'mariposa', 'abeja', 'hormiga', 'araña', 'caracol',
   'camello', 'canguro', 'koala', 'murciélago', 'burro',
+  'cabra', 'pavo', 'erizo', 'foca', 'hipopótamo', 'rinoceronte', 'búfalo', 'flamenco', 'grulla', 'comadreja',
 
   // Comida y bebida
   'pan', 'queso', 'leche', 'huevo', 'tomate', 'patata', 'cebolla', 'zanahoria', 'lechuga', 'pepino',
@@ -14,6 +15,7 @@ export const PALABRAS = [
   'pizza', 'paella', 'tortilla', 'bocadillo', 'helado', 'tarta', 'galleta', 'chocolate', 'caramelo', 'churro',
   'sopa', 'arroz', 'pollo', 'jamón', 'chorizo', 'sal', 'azúcar', 'café', 'zumo', 'agua',
   'macarrones', 'hamburguesa', 'palomitas', 'yogur', 'mantequilla',
+  'pera', 'melocotón', 'kiwi', 'mango', 'espaguetis', 'ensalada', 'salchicha', 'pescado', 'albóndiga', 'horchata',
 
   // Casa y objetos
   'mesa', 'silla', 'cama', 'sofá', 'puerta', 'ventana', 'lámpara', 'espejo', 'reloj', 'llave',
@@ -21,14 +23,17 @@ export const PALABRAS = [
   'almohada', 'manta', 'toalla', 'jabón', 'cepillo', 'peine', 'tijeras', 'lápiz', 'libro', 'cuaderno',
   'mochila', 'paraguas', 'gafas', 'teléfono', 'ordenador', 'televisión', 'radio', 'cámara', 'vela', 'escoba',
   'bañera', 'ducha', 'cortina', 'alfombra', 'cajón',
+  'armario', 'sillón', 'estante', 'fregadero', 'enchufe', 'bombilla', 'martillo', 'destornillador', 'cuadro', 'escritorio',
 
   // Ropa
   'camiseta', 'pantalón', 'falda', 'vestido', 'zapato', 'bota', 'calcetín', 'sombrero', 'gorra', 'bufanda',
   'guante', 'chaqueta', 'abrigo', 'pijama', 'bañador', 'corbata', 'cinturón', 'bolso', 'anillo', 'collar',
+  'jersey', 'chaleco', 'sudadera', 'pantalones cortos', 'sandalia', 'tacón', 'pañuelo', 'impermeable', 'vestuario', 'parka',
 
   // Cuerpo
   'cabeza', 'pelo', 'ojo', 'nariz', 'boca', 'diente', 'lengua', 'oreja', 'cuello', 'hombro',
   'brazo', 'codo', 'mano', 'dedo', 'uña', 'barriga', 'espalda', 'pierna', 'rodilla', 'pie',
+  'frente', 'ceja', 'pestaña', 'barbilla', 'labios', 'pecho', 'abdomen', 'gemelo', 'tobillo', 'talón',
 
   // Naturaleza y lugares
   'sol', 'luna', 'estrella', 'nube', 'lluvia', 'nieve', 'viento', 'rayo', 'arcoíris', 'fuego',
@@ -36,27 +41,33 @@ export const PALABRAS = [
   'hoja', 'piedra', 'arena', 'desierto', 'cueva', 'selva', 'cascada', 'jardín', 'parque', 'campo',
   'ciudad', 'pueblo', 'calle', 'puente', 'castillo', 'iglesia', 'hospital', 'colegio', 'tienda', 'mercado',
   'cine', 'museo', 'biblioteca', 'aeropuerto', 'estación',
+  'primavera', 'otoño', 'tormenta', 'hielo', 'hierba', 'tronco', 'valle', 'océano', 'camino', 'aurora',
 
   // Transporte
   'coche', 'moto', 'bicicleta', 'autobús', 'tren', 'avión', 'barco', 'helicóptero', 'cohete', 'camión',
   'taxi', 'metro', 'patinete', 'tractor', 'globo', 'submarino', 'ambulancia', 'velero', 'caravana', 'tranvía',
+  'autocaravana', 'funicular', 'teleférico', 'monopatín', 'carretilla', 'grúa', 'tanque', 'segway', 'canoa', 'lancha',
 
   // Profesiones y personajes
   'médico', 'bombero', 'policía', 'profesor', 'cocinero', 'pintor', 'cantante', 'payaso', 'pirata', 'astronauta',
   'futbolista', 'peluquero', 'cartero', 'pescador', 'granjero', 'mago', 'bruja', 'princesa', 'rey', 'reina',
   'vampiro', 'fantasma', 'robot', 'dragón', 'sirena', 'gigante', 'ladrón', 'detective', 'camarero', 'dentista',
+  'arquitecto', 'panadero', 'jardinero', 'piloto', 'enfermero', 'abogado', 'ingeniero', 'escritor', 'juez', 'fotógrafo',
 
   // Deportes y ocio
   'fútbol', 'baloncesto', 'tenis', 'natación', 'ajedrez', 'pelota', 'raqueta', 'portería', 'medalla', 'trofeo',
   'guitarra', 'piano', 'tambor', 'trompeta', 'violín', 'cometa', 'muñeca', 'dado', 'cartas', 'puzle',
   'columpio', 'tobogán', 'piscina', 'tienda de campaña', 'mapa', 'brújula', 'tesoro', 'disfraz', 'fiesta', 'regalo',
+  'voleibol', 'rugby', 'béisbol', 'boxeo', 'esquí', 'patinaje', 'esgrima', 'micrófono', 'karaoke', 'bingo',
 
   // Acciones
   'correr', 'saltar', 'nadar', 'bailar', 'cantar', 'dormir', 'comer', 'beber', 'reír', 'llorar',
   'leer', 'escribir', 'dibujar', 'cocinar', 'conducir', 'volar', 'pescar', 'gritar', 'silbar', 'estornudar',
   'abrazar', 'besar', 'aplaudir', 'barrer', 'lavar', 'peinar', 'patinar', 'escalar', 'bostezar', 'roncar',
+  'caminar', 'pensar', 'hablar', 'escuchar', 'mirar', 'tocar', 'aprender', 'enseñar', 'plantar', 'soñar',
 
   // Otros
   'cumpleaños', 'navidad', 'verano', 'invierno', 'domingo', 'noche', 'mañana', 'música', 'película', 'foto',
   'dinero', 'corazón', 'sonrisa', 'secreto', 'sueño', 'miedo', 'amigo', 'familia', 'bebé', 'abuelo',
+  'alegría', 'tristeza', 'sorpresa', 'amistad', 'paciencia', 'trabajo', 'escuela', 'vacaciones', 'semana', 'mes',
 ]
