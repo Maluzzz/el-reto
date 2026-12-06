@@ -7,23 +7,48 @@ const CONSONANTES = [
 ]
 const PALABRAS_POR_CARTA = 6
 const CLAVE = 'el-reto:estado'
+const PALABRAS_UNICAS = [...new Set(PALABRAS)]
 
 function aleatorio(lista) {
-  return lista[Math.floor(Math.random() * lista.length)]
+  return lista[indiceAleatorio(lista.length)]
+}
+
+function indiceAleatorio(max) {
+  const cryptoApi = globalThis.crypto
+  if (!cryptoApi?.getRandomValues) return Math.floor(Math.random() * max)
+
+  const limite = Math.floor(0x100000000 / max) * max
+  const valor = new Uint32Array(1)
+  do {
+    cryptoApi.getRandomValues(valor)
+  } while (valor[0] >= limite)
+  return valor[0] % max
+}
+
+function barajar(lista) {
+  const resultado = [...lista]
+  for (let i = resultado.length - 1; i > 0; i--) {
+    const j = indiceAleatorio(i + 1)
+    ;[resultado[i], resultado[j]] = [resultado[j], resultado[i]]
+  }
+  return resultado
 }
 
 function nuevaConsonante(actual) {
   return aleatorio(CONSONANTES.filter((c) => c !== actual))
 }
 
-function nuevaCarta() {
-  const unicas = [...new Set(PALABRAS)]
-  // Fisher–Yates para barajar
-  for (let i = unicas.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[unicas[i], unicas[j]] = [unicas[j], unicas[i]]
+function nuevaCarta(restantes = barajar(PALABRAS_UNICAS), anterior = []) {
+  let mazo = restantes
+  if (mazo.length < PALABRAS_POR_CARTA) {
+    const yaEnMazo = new Set([...mazo, ...anterior])
+    const nuevas = barajar(PALABRAS_UNICAS.filter((palabra) => !yaEnMazo.has(palabra)))
+    mazo = barajar([...mazo, ...nuevas])
   }
-  return unicas.slice(0, PALABRAS_POR_CARTA)
+  return {
+    carta: mazo.slice(0, PALABRAS_POR_CARTA),
+    restantes: mazo.slice(PALABRAS_POR_CARTA),
+  }
 }
 
 // Las palabras se tachan en orden, así que basta con guardar cuántas van acertadas
@@ -39,12 +64,19 @@ function estadoInicial() {
       guardado.acertadas <= PALABRAS_POR_CARTA &&
       CONSONANTES.includes(guardado.letra)
     ) {
-      return guardado
+      const mazoValido = Array.isArray(guardado.restantes) &&
+        guardado.restantes.every((palabra) => PALABRAS_UNICAS.includes(palabra)) &&
+        new Set(guardado.restantes).size === guardado.restantes.length &&
+        !guardado.restantes.some((palabra) => guardado.carta.includes(palabra))
+      const restantes = mazoValido
+        ? guardado.restantes
+        : barajar(PALABRAS_UNICAS.filter((palabra) => !guardado.carta.includes(palabra)))
+      return { ...guardado, restantes }
     }
   } catch {
     // sin almacenamiento disponible: empezamos de cero
   }
-  return { carta: nuevaCarta(), acertadas: 0, letra: aleatorio(CONSONANTES) }
+  return { ...nuevaCarta(), acertadas: 0, letra: aleatorio(CONSONANTES) }
 }
 
 function IconoRecargar() {
@@ -99,7 +131,7 @@ export default function App() {
 
   const cerrarDialogo = (e) => {
     if (e.target.returnValue === 'ok') {
-      setEstado((s) => ({ ...s, carta: nuevaCarta(), acertadas: 0 }))
+      setEstado((s) => ({ ...s, ...nuevaCarta(s.restantes, s.carta), acertadas: 0 }))
       setReparto((r) => r + 1)
     }
   }
